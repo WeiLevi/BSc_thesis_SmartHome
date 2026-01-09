@@ -1,0 +1,127 @@
+version: "3.1"
+
+rules:
+  - rule: 执行设备控制（开启意图）
+    steps:
+      - intent: turn_on
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+      # - action: action_clear_slots
+
+  - rule: 执行设备控制（关闭意图）
+    steps:
+      - intent: turn_off
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+      # - action: action_clear_slots
+
+  - rule: 处理inform意图
+    steps:
+      - intent: inform
+      - action: action_check_missing_info
+      - action: action_control_device
+      # - action: action_clear_slots
+  
+  - rule: 处理窗帘百分比设置意图
+    steps:
+      - intent: set_curtains_percentage_specific
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+      # - action: action_clear_slots
+
+  - rule: 处理窗帘增量增大意图
+    steps:
+      - intent: adjust_curtains_vague_increase
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+
+  - rule: 处理窗帘增量减小意图
+    steps:
+      - intent: adjust_curtains_vague_decrease
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+      
+  - rule: 处理窗帘完全打开意图
+    steps:
+      - intent: open_curtains_fully
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+      
+  - rule: 处理窗帘完全关闭意图
+    steps:
+      - intent: close_curtains_fully
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+
+  # 空调温度控制规则
+  - rule: 设置空调温度
+    steps:
+      - intent: set_ac_temperature
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+
+  - rule: 模糊增加空调温度
+    steps:
+      - intent: increase_ac_temperature_vague
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+
+  - rule: 模糊减少空调温度
+    steps:
+      - intent: decrease_ac_temperature_vague
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+
+  - rule: 精确增加空调温度
+    steps:
+      - intent: increase_ac_temperature_specific
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+
+  - rule: 精确减少空调温度
+    steps:
+      - intent: decrease_ac_temperature_specific
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+
+  # 空调风速控制规则
+  - rule: 设置空调风速
+    steps:
+      - intent: set_ac_fan_speed
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+
+  - rule: 增加空调风速
+    steps:
+      - intent: increase_ac_fan_speed
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+
+  - rule: 减少空调风速
+    steps:
+      - intent: decrease_ac_fan_speed
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device
+
+  # 空调模式控制规则
+  - rule: 设置空调模式
+    steps:
+      - intent: set_ac_mode
+      - action: action_set_command_type
+      - action: action_check_missing_info
+      - action: action_control_device

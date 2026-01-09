@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasa Smart Home Control Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        #chatbox {
+            height: 400px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+        .user-message {
+            background-color: #DCF8C6;
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px 0;
+            max-width: 70%;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        .bot-message {
+            background-color: #FFFFFF;
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px 0;
+            max-width: 70%;
+        }
+        .processing {
+            background-color: #e6e6e6;
+            font-style: italic;
+        }
+        #message-form {
+            display: flex;
+        }
+        #message-input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #send-button {
+            padding: 10px 20px;
+            margin-left: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #send-button:hover {
+            background-color: #45a049;
+        }
+        .message-container {
+            display: flex;
+            flex-direction: column;
+        }
+        .sample-commands {
+            margin-top: 20px;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+        .sample-command {
+            cursor: pointer;
+            padding: 5px;
+            margin: 5px 0;
+            background-color: #eee;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        .sample-command:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rasa Smart Home Control Test</h1>
+    <div id="chatbox" class="message-container"></div>
+    <form id="message-form">
+        <input type="text" id="message-input" placeholder="Type your command here...">
+        <button type="submit" id="send-button">Send</button>
+    </form>
+
+    <div class="sample-commands">
+        <h3>Sample Commands:</h3>
+        <h4>Basic device control:</h4>
+        <div class="sample-command" onclick="setCommand('Turn on the light in the living room')">Turn on the light in the living room</div>
+        <div class="sample-command" onclick="setCommand('Turn off the AC in the bedroom')">Turn off the AC in the bedroom</div>
+        <div class="sample-command" onclick="setCommand('Turn on the light')">Turn on the light</div>
+        <div class="sample-command" onclick="setCommand('living room')">living room</div>
+        
+        <h4>Curtain control:</h4>
+        <div class="sample-command" onclick="setCommand('Open the curtains in the living room')">Open the curtains in the living room</div>
+        <div class="sample-command" onclick="setCommand('Close the blinds in the bedroom')">Close the blinds in the bedroom</div>
+        <div class="sample-command" onclick="setCommand('Set the curtains to 50% in the kitchen')">Set the curtains to 50% in the kitchen</div>
+        <div class="sample-command" onclick="setCommand('Open the curtains a bit more')">Open the curtains a bit more</div>
+        <div class="sample-command" onclick="setCommand('Close the blinds slightly')">Close the blinds slightly</div>
+        <div class="sample-command" onclick="setCommand('Set the curtains to half open')">Set the curtains to half open</div>
+    </div>
+
+    <script>
+        const messageForm = document.getElementById('message-form');
+        const messageInput = document.getElementById('message-input');
+        const chatbox = document.getElementById('chatbox');
+        const userId = 'user_' + Math.floor(Math.random() * 1000000);
+
+        // Update this to your Rasa server address
+        const RASA_URL = 'http://localhost:5005/webhooks/rest/webhook';
+
+        messageForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const message = messageInput.value.trim();
+            if (message) {
+                addMessage(message, 'user');
+                sendToRasa(message);
+                messageInput.value = '';
+            }
+        });
+
+        function setCommand(command) {
+            messageInput.value = command;
+        }
+
+        function addMessage(message, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.className = sender === 'user' ? 'user-message' : 'bot-message';
+            messageElement.textContent = message;
+            chatbox.appendChild(messageElement);
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+        function addProcessingMessage(id) {
+            const messageElement = document.createElement('div');
+            messageElement.className = 'bot-message processing';
+            messageElement.id = `processing-${id}`;
+            messageElement.textContent = "Thinking...";
+            chatbox.appendChild(messageElement);
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+        function removeProcessingMessage(id) {
+            const processingElement = document.getElementById(`processing-${id}`);
+            if (processingElement) {
+                processingElement.remove();
+            }
+        }
+
+        function sendToRasa(message) {
+            // 显示处理中的消息
+            const processingId = Date.now();
+            addProcessingMessage(processingId);
+            
+            console.log("发送消息到Rasa:", message);
+            
+            fetch(RASA_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    sender: userId,
+                    message: message
+                }),
+            })
+            .then(response => {
+                console.log("响应状态:", response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log("响应数据:", data);
+                
+                // 移除处理中的消息
+                removeProcessingMessage(processingId);
+                
+                if (data.length > 0) {
+                    data.forEach(msg => {
+                        if (msg.text) {
+                            addMessage(msg.text, 'bot');
+                        }
+                    });
+                } else {
+                    addMessage("I received your message but I'm not sure how to respond.", 'bot');
+                }
+            })
+            .catch(error => {
+                console.error('错误:', error);
+                removeProcessingMessage(processingId);
+                addMessage("Error connecting to the server. Please try again.", 'bot');
+            });
+        }
+
+        // Add welcome message
+        addMessage("Hello! I'm your smart home assistant. How can I help you today?", 'bot');
+    </script>
+</body>
+</html>

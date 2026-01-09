@@ -1,0 +1,217 @@
+# Home Assistant Basic Configuration (Keep original configuration)
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+# Light and AC control entities
+input_boolean:
+  # Living Room Light Switch
+  living_room_light_power:
+    name: Living Room Light Switch
+    initial: off
+  # Bedroom Light Switch
+  bedroom_light_power:
+    name: Bedroom Light Switch
+    initial: off
+  # Kitchen Light Switch
+  kitchen_light_power:
+    name: Kitchen Light Switch
+    initial: off
+  # Child Room Light Switch
+  child_room_light_power:
+    name: Child Room Light Switch
+    initial: off
+
+  # Living Room AC Power
+  living_room_ac_power:
+    name: Living Room AC Power
+    initial: off
+  # Bedroom AC Power
+  bedroom_ac_power:
+    name: Bedroom AC Power
+    initial: off
+  # Kitchen AC Power
+  kitchen_ac_power:
+    name: Kitchen AC Power
+    initial: off
+  # Child Room AC Power
+  child_room_ac_power:
+    name: Child Room AC Power
+    initial: off
+
+
+# Light brightness and AC temperature control
+input_number:
+  # Living Room Light Brightness
+  living_room_light_brightness:
+    name: Living Room Light Brightness
+    initial: 0
+    min: 0
+    max: 100
+    step: 25
+    unit_of_measurement: "%"
+  # Bedroom Light Brightness
+  bedroom_light_brightness:
+    name: Bedroom Light Brightness
+    initial: 0
+    min: 0
+    max: 100
+    step: 25
+    unit_of_measurement: "%"
+  # Kitchen Light Brightness
+  kitchen_light_brightness:
+    name: Kitchen Light Brightness
+    initial: 0
+    min: 0
+    max: 100
+    step: 25
+    unit_of_measurement: "%"
+  # Child Room Light Brightness
+  child_room_light_brightness:
+    name: Child Room Light Brightness
+    initial: 0
+    min: 0
+    max: 100
+    step: 25
+    unit_of_measurement: "%"
+
+  # Living Room AC Temperature
+  living_room_ac_temperature:
+    name: Living Room AC Temperature
+    initial: 24
+    min: 16
+    max: 30
+    step: 1
+  # Bedroom AC Temperature
+  bedroom_ac_temperature:
+    name: Bedroom AC Temperature
+    initial: 24
+    min: 16
+    max: 30
+    step: 1
+  # Kitchen AC Temperature
+  kitchen_ac_temperature:
+    name: Kitchen AC Temperature
+    initial: 24
+    min: 16
+    max: 30
+    step: 1
+  # Child Room AC Temperature
+  child_room_ac_temperature:
+    name: Child Room AC Temperature
+    initial: 24
+    min: 16
+    max: 30
+    step: 1
+
+  # Living Room Curtain Position
+  living_room_curtain_position:
+    name: Living Room Curtain Position
+    initial: 0
+    min: 0
+    max: 100
+    step: 25
+    unit_of_measurement: "%"
+  # Bedroom Curtain Position
+  bedroom_curtain_position:
+    name: Bedroom Curtain Position
+    initial: 0
+    min: 0
+    max: 100
+    step: 25
+    unit_of_measurement: "%"
+  # Kitchen Curtain Position
+  kitchen_curtain_position:
+    name: Kitchen Curtain Position
+    initial: 0
+    min: 0
+    max: 100
+    step: 25
+    unit_of_measurement: "%"
+  # Child Room Curtain Position
+  child_room_curtain_position:
+    name: Child Room Curtain Position
+    initial: 0
+    min: 0
+    max: 100
+    step: 25
+    unit_of_measurement: "%"
+
+
+# AC Mode and Fan Speed
+input_select:
+  # Living Room AC Mode
+  living_room_ac_mode:
+    name: Living Room AC Mode
+    options:
+      - cool
+      - heat
+      - dry
+      - auto
+    initial: cool
+  # Bedroom AC Mode
+  bedroom_ac_mode:
+    name: Bedroom AC Mode
+    options:
+      - cool
+      - heat
+      - dry
+      - auto
+    initial: cool
+  # Kitchen AC Mode
+  kitchen_ac_mode:
+    name: Kitchen AC Mode
+    options:
+      - cool
+      - heat
+      - dry
+      - auto
+    initial: cool
+  # Child Room AC Mode
+  child_room_ac_mode:
+    name: Child Room AC Mode
+    options:
+      - cool
+      - heat
+      - dry
+      - auto
+    initial: cool
+  # Living Room AC Fan Speed
+  living_room_ac_fan_speed:
+    name: Living Room AC Fan Speed
+    options:
+      - high
+      - medium
+      - low
+    initial: medium
+  # Bedroom AC Fan Speed
+  bedroom_ac_fan_speed:
+    name: Bedroom AC Fan Speed
+    options:
+      - high
+      - medium
+      - low
+    initial: medium
+  # Kitchen AC Fan Speed
+  kitchen_ac_fan_speed:
+    name: Kitchen AC Fan Speed
+    options:
+      - high
+      - medium
+      - low
+    initial: medium
+  # Child Room AC Fan Speed
+  child_room_ac_fan_speed:
+    name: Child Room AC Fan Speed
+    options:
+      - high
+      - medium
+      - low
+    initial: medium

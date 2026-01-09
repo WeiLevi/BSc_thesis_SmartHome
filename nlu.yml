@@ -1,0 +1,1266 @@
+version: "3.1"
+nlu:
+# 设备开关
+- intent: turn_on
+  examples: |
+    - Turn on the [light](device)
+    - Switch on the [AC](device)
+    - Power up the [fan](device)
+    - Activate the [thermostat](device)
+    - Enable the [air conditioner](device)
+    - Start the [lamp](device)
+    - Get the [ceiling fan](device) going
+    - Make the [desk lamp](device) work
+    - Turn the [light](device) on now
+    - Set [TV](device) to on please
+    - Start the [coffee maker](device) now
+    - Let there be [light](device) in here
+    - Time for the [heater](device) to be on
+    - [Space heater](device) needs to be on
+    - Put the [wall light](device) on please
+    - Give me some [light strip](device) action
+    - I want the [radiator](device) running
+    - Put the [air purifier](device) on
+    - The [smart speaker](device) should be on
+    - Have the [light bulb](device) working
+    - Fire up the [night light](device)
+    - Begin with the [humidifier](device)
+    - Activate [security camera](device) now
+    - Get the [dehumidifier](device) started
+    - Turn on the [light](device) in the [kitchen](room)
+    - Switch on the [bedroom](room) [AC](device)
+    - The [living room](room) [fan](device) needs to be on
+    - Power up the [heater](device) in the [bathroom](room)
+    - Turn [hallway](room) [thermostat](device) on please
+    - [TV](device) in the [master bedroom](room) should be turned on
+    - Start [dining room](room) [sound system](device) now
+    - In the [study](room), turn on the [air conditioner](device)
+    - Start the [lamp](device) that's in the [guest room](room)
+    - For the [basement](room), get the [ceiling fan](device) running
+    - [Living room](room)'s [floor lamp](device) needs to be switched on
+    - My [office](room) needs its [desk lamp](device) on
+    - Lights on for the [stairway](room) [wall light](device)
+    - Make the [children's room](room) bright with the [night light](device)
+    - [Kitchen](room) needs its [light strip](device) activated
+    - Turn on [closet](room) [light bulb](device)
+    - Get some heat in the [garage](room) with the [space heater](device)
+    - Activate [dining room](room)'s [microwave](device)
+    - The [downstairs](room) needs the [climate control](device) working
+    - I need the [humidifier](device) running in the [bedroom](room)
+    - [Basement](room)'s [dehumidifier](device) should be on
+    - Fresh air in the [living room](room) 
+    - turn [air purifier](device) on
+    - For music in the [kitchen](room), turn on the [smart speaker](device)
+    - [Office](room) needs monitoring 
+    - activate [security camera](device)
+    - Could you please get the [light](device) turned on?
+    - I was wondering if you might switch on the [AC](device)
+    - Would it be possible to have the [fan](device) running?
+    - I'd appreciate having the [heater](device) turned on
+    - Do me a favor and activate the [TV](device) in the [living room](room)
+    - Might I trouble you to start the [dishwasher](device)?
+    - It's too dark in the [bedroom](room) 
+    - turn on the [lamp](device)
+    - Since it's getting cold in here, activate the [heater](device)
+    - As we're about to watch a movie, turn on the [lights](device)
+    - For better air quality, let's have the [air purifier](device) running
+    - The room is too dim, so brighten it with the [ceiling light](device)
+    - With this heat becoming unbearable, turn on the [AC](device)
+
+- intent: turn_off
+  examples: |
+    - Turn off the [light](device)
+    - Switch off the [AC](device)
+    - Power down the [fan](device)
+    - Deactivate the [thermostat](device)
+    - Disable the [air conditioner](device)
+    - Stop the [lamp](device)
+    - Turn [light](device) off now
+    - Turn off [TV](device) please
+    - Stop the [coffee maker](device) please
+    - End the [ceiling fan](device) operation
+    - Kill the [floor lamp](device) please
+    - Turn [desk lamp](device) off now
+    - Cut the power to the [wall light](device)
+    - [Night light](device) should be turned off
+    - Shut down the [light strip](device)
+    - Turn [smart speaker](device) off
+    - Turn off the [light](device) in the [kitchen](room)
+    - Switch off the [bedroom](room) [AC](device)
+    - The [living room](room) [fan](device) should be off
+    - Power down the [heater](device) in the [bathroom](room)
+    - Turn [hallway](room) [thermostat](device) off now
+    - [TV](device) in the [master bedroom](room) needs turning off
+    - Stop the [dining room](room) [sound system](device)
+    - In the [study](room), turn off the [air conditioner](device)
+    - Stop the [lamp](device) that's in the [guest room](room)
+    - For the [basement](room), shut down the [smart speaker](device)
+    - [Attic](room)'s [ceiling fan](device) needs to be switched off
+    - My [living room](room) is too bright with the [floor lamp](device)
+    - Turn off the [office](room) [desk lamp](device) please
+    - Lights off for the [stairway](room) [wall light](device)
+    - The [children's room](room) doesn't need the [night light](device) anymore
+    - [Kitchen](room)'s [light strip](device) should be turned off
+    - Would you mind turning off the [light](device)?
+    - I'd be grateful if you could switch off the [AC](device)
+    - Could I trouble you to stop the [fan](device)?
+    - May I ask you to turn off the [heater](device), please?
+    - Since it's bright enough now, turn off the [ceiling light](device)
+    - As we're leaving the [house](room), please turn off all the [lights](device)
+    - Now that I'm feeling cold, please turn off the [air conditioner](device)
+    - With no one watching it, turn off the [TV](device)
+    
+  # 窗帘调整
+  # 增量调整增大 - 36条
+- intent: adjust_curtains_vague_increase
+  examples: |
+    - Increase the curtains
+    - Increase the [bedroom](room) curtains
+    - Please open the curtains a bit more.
+    - Could you open the [living room](room) curtains a little more?
+    - I want the [kitchen](room) curtains to be opened a bit further.
+    - Make the [bedroom](room) drapes a little more open, please.
+    - Increase the [bathroom](room) curtain opening just a bit.
+    - Open the [dining room](room) curtain a bit wider.
+    - Slightly open the [office](room) blind more.
+    - Can you let the curtains open a little more?
+    - Open the [living room](room) curtain just a little extra.
+    - Please open the [kitchen](room) blinds a little more.
+    - I'd like the [bedroom](room) curtains to be a bit more open.
+    - Could you slightly increase the [bathroom](room) drapes opening?
+    - Open the [dining room](room) blinds a little more.
+    - Please open the [office](room) curtains just a touch more.
+    - Open the [living room](room) shades a little further than now.
+    - Open the curtains a bit more please.
+    - I want the [kitchen](room) curtains opened slightly more.
+    - Please make the [bedroom](room) blind a bit more open.
+    - A little more open [bathroom](room) curtains would be great.
+    - Would you open the [dining room](room) drapes just a bit wider?
+    - Could you open the [office](room) curtains a little more?
+    - I'd like the [living room](room) blind opened slightly more.
+    - Open the [kitchen](room) curtains a tad more, please.
+    - Please open the [bedroom](room) drapes a bit extra.
+    - Open the [bathroom](room) curtains just a little more.
+    - Make the [dining room](room) blinds gap a little wider.
+    - Can you open the [office](room) curtains a bit more?
+    - Please open the curtains a bit more than they are now.
+    - I'd like the blinds to be a little more open.
+    - Could you open the [living room](room) curtains a smidge more?
+    - It's getting dark, open the [kitchen](room) blinds a little further.
+    - Let the [bedroom](room) curtains be a bit more open.
+    - I need more light, open the [bathroom](room) drapes a bit more.
+    - Could you open the [dining room](room) curtains just slightly more?
+    - Open the [office](room) blinds a bit beyond the current state.
+    - Open the curtains wider than they are now
+
+  # 增量调整减小 - 36条
+- intent: adjust_curtains_vague_decrease
+  examples: |
+    - Please close the curtains a bit.
+    - Could you close the [living room](room) curtains a little more?
+    - I want the [kitchen](room) blinds to be closed a bit further.
+    - Make the [bedroom](room) curtains a little less open, please.
+    - Decrease the [bathroom](room) drapes opening just a bit.
+    - Kindly close the [dining room](room) curtains a bit tighter.
+    - Slightly reduce the [office](room) blinds opening.
+    - Can you make the curtains close a little more?
+    - Close the [living room](room) curtains just a little extra.
+    - Please reduce the [kitchen](room) drapes gap a little.
+    - I'd like the [bedroom](room) blinds to be a bit more closed.
+    - Could you slightly decrease the [bathroom](room) curtains opening?
+    - Reduce the openness of the [dining room](room) curtains just a little.
+    - Please close the [office](room) drapes just a touch more.
+    - Can you close the [living room](room) blinds a little further?
+    - Make the curtains a bit less open, please.
+    - The sun is too bright, close the [kitchen](room) curtains slightly more.
+    - Please adjust the [bedroom](room) drapes to be a bit less open.
+    - A little less open [bathroom](room) blind would be great.
+    - Would you close the [dining room](room) curtains just a bit tighter?
+    - Could you gently reduce the [office](room) curtains opening?
+    - I'd appreciate if the [living room](room) blind were closed slightly more.
+    - Close the [kitchen](room) curtains a tad more, please.
+    - Please let the [bedroom](room) blinds close a bit extra.
+    - Reduce the openness of the [bathroom](room) curtains just a little bit.
+    - Make the [dining room](room) drapes gap a little smaller.
+    - Can you give the [office](room) curtains a slight closing boost?
+    - Close the curtains a little bit more please.
+    - I'd like the blinds to be a little more closed.
+    - I need more privacy, close the [living room](room) curtains a smidge more.
+    - Please close the [kitchen](room) blind a little further.
+    - Allow the [bedroom](room) curtains to be a bit less open.
+    - I need the [bathroom](room) drapes closed a bit more.
+    - Could you diminish the [dining room](room) curtains opening just slightly?
+    - Close the [office](room) blinds a bit beyond the current state.
+    - Close the curtains tighter than they are now
+
+  # 设定具体百分比 - 55条
+- intent: set_curtains_percentage_specific
+  examples: |
+    - Set the curtains to [0](percentage) percent open.
+    - Make the [living room](room) curtains [25](percentage) % open.
+    - Adjust the [kitchen](room) blind so that they are [25](percentage) percent open.
+    - Please set the [bedroom](room) curtains to [50](percentage) % open.
+    - I want the [bathroom](room) drapes to be [25](percentage) percent open.
+    - Set the [dining room](room) curtains to be [75](percentage) % open.
+    - Open the [office](room) blinds to [100](percentage) percent.
+    - Make the [living room](room) curtains [0](percentage) % open.
+    - Adjust the [kitchen](room) drapes to [25](percentage) percent open state.
+    - Set the [bedroom](room) curtains opening to [50](percentage) percent.
+    - Please open the [bathroom](room) blinds to [50](percentage) %.
+    - I need the [dining room](room) curtains at [75](percentage) percent open.
+    - Make the [office](room) drapes open to [75](percentage) % state.
+    - Please adjust the curtains to [100](percentage) % open.
+    - Set the [living room](room) blinds to a [0](percentage) percent open position.
+    - I would like the [kitchen](room) curtains to be at [25](percentage) % openness.
+    - Set the [bedroom](room) drapes to [25](percentage) percent open.
+    - Set the [bathroom](room) curtains at [50](percentage) % open.
+    - Adjust the [dining room](room) blind so they are exactly [75](percentage) percent open.
+    - Set the [office](room) curtains to [75](percentage) % open.
+    - Set the [living room](room) drapes to [100](percentage) % open.
+    - Make the [kitchen](room) curtains [0](percentage) open.
+    - Open the [bedroom](room) blinds to [25](percentage) percent.
+    - Please set the [bathroom](room) drape to [75](percentage) open.
+    - I want the [dining room](room) curtains to be [50](percentage) open.
+    - Set the [office](room) blinds to [75](percentage) open.
+    - Adjust the curtains so that they are [75](percentage) open.
+    - Please open the [living room](room) curtains to [100](percentage) percent.
+    - Make the [kitchen](room) blinds [0](percentage) percent open.
+    - Set the [bedroom](room) curtains to [25](percentage) open.
+    - Adjust the [bathroom](room) blinds to [25](percentage) percent open.
+    - Set the [dining room](room) drapes to [50](percentage) percent.
+    - Please make the [office](room) curtains [25](percentage) percent open.
+    - Open the [kitchen](room) blind [quarter](percentage) of the way.
+    - Set the [bedroom](room) curtains to [half](percentage) open.
+    - I want the [bathroom](room) drapes [half](percentage) open.
+    - Set the [dining room](room) curtains to [quarter](percentage) open.
+    - Make the [office](room) blinds [three-quarters](percentage) open.
+    - I'd like the [bedroom](room) curtains to be a [quarter](percentage) open.
+    - Set the [bathroom](room) drapes to [half](percentage) open.
+    - Make the [dining room](room) blinds [half](percentage) open.
+    - The [office](room) curtains should be [quarter](percentage) open.
+    - Set the [living room](room) drapes to be [three-quarters](percentage) open.
+    - Set the [bathroom](room) curtains to [25](percentage)% open.
+    - Open the [dining room](room) blind [half](percentage) of the way.
+    - I want the [office](room) drape set to [half](percentage) open.
+    - Make the [living room](room) curtain [25](percentage)% open.
+    - Set the [kitchen](room) blinds to [three-quarters](percentage) open.
+    - I want all the curtains to be at [25](percentage)% open.
+    - Let's set the blinds exactly to [75](percentage)% open.
+    - Can you make the [bedroom](room) curtains [half](percentage) open?
+    - I need the [living room](room) drapes to be [quarter](percentage) open.
+
+  # 完全打开窗帘 - 50条
+- intent: open_curtains_fully
+  examples: |
+    - Open the curtains
+    - Please open the [living room](room) curtains
+    - Open the [bedroom](room) blind
+    - Could you open the [kitchen](room) curtains
+    - Open up the [office](room) curtains
+    - Open my [bathroom](room) curtains please
+    - I want to open the [dining room](room) blinds
+    - Please open the curtains in the [living room](room)
+    - Open the curtains all the way please
+    - Can you open the [living room](room) curtains
+    - Would you please open the [kitchen](room) blinds
+    - Open all the [bedroom](room) curtains
+    - I want the [bathroom](room) curtains open
+    - Please open up the [dining room](room) blind
+    - Can we get the [office](room) curtains open
+    - Let's open the curtains completely
+    - I need the [living room](room) blinds open
+    - Open the [kitchen](room) curtains for me
+    - Raise the [bedroom](room) blinds
+    - Lift the [bathroom](room) curtains
+    - Draw open the [dining room](room) drapes
+    - Pull the [office](room) curtains open
+    - Open those curtains all the way
+    - Let the light in through the [living room](room) curtains
+    - I need some light, open the [kitchen](room) curtains
+    - Show me the outside, open the [bedroom](room) blinds
+    - Time to open the [bathroom](room) curtains
+    - Draw back the [dining room](room) curtains
+    - Raise all the [office](room) blinds
+    - It's morning, open the curtains
+    - It's too dark, open the [living room](room) curtains
+    - Can you let the light in by opening the [kitchen](room) blinds
+    - I need the [bedroom](room) curtain open now
+    - Open the [bathroom](room) blinds please
+    - Open the [dining room](room) curtains wide
+    - I'd like the [office](room) drapes open
+    - Would you open the curtain completely
+    - I want to let the sunshine in, open the [bedroom](room) curtains
+    - Please open up the [living room](room) blinds
+    - Can you pull back the [kitchen](room) curtains
+    - Give me a view outside, open the [bathroom](room) curtains
+    - It's a nice day, open the [dining room](room) blinds
+    - I'd like to see out, open the [office](room) curtains
+    - Pull up the [bedroom](room) curtains
+    - Get the [living room](room) drapes open
+    - Open the [kitchen](room) curtain up
+    - Let's have some light, open the [bathroom](room) blinds
+    - Open the curtains, I want to see outside
+    - Raise the curtains in the [dining room](room)
+
+  # 完全关闭窗帘 - 50条
+- intent: close_curtains_fully
+  examples: |
+    - Close the curtains
+    - Please close the [living room](room) curtains
+    - Close the [bedroom](room) blinds
+    - Could you close the [kitchen](room) curtains
+    - Close the [office](room) curtains
+    - Close my [bathroom](room) curtains please
+    - I want to close the [dining room](room) blinds
+    - Please close the curtains in the [living room](room)
+    - Close the curtains completely
+    - Can you close the [living room](room) curtains
+    - Would you please close the [kitchen](room) blinds
+    - Close all the [bedroom](room) curtains
+    - I want the [bathroom](room) curtains closed
+    - Please close the [dining room](room) blinds
+    - Can we get the [office](room) curtains closed
+    - Let's close the curtains now
+    - I need the [living room](room) blinds closed
+    - Close the [kitchen](room) curtains for me
+    - Lower the [bedroom](room) blinds
+    - Draw the [bathroom](room) curtains closed
+    - Pull the [dining room](room) drapes closed
+    - Close those curtains please
+    - Block the light from the [living room](room) curtains
+    - I need some privacy, close the [kitchen](room) curtains
+    - It's too bright, close the [bedroom](room) blinds
+    - Time to close the [bathroom](room) curtains
+    - Draw closed the [dining room](room) curtains
+    - Lower all the [office](room) blinds
+    - It's night, close the curtains
+    - It's too hot, close the [living room](room) curtains
+    - Can you block the light by closing the [kitchen](room) blinds
+    - I need the [bedroom](room) curtains closed now
+    - Close the [bathroom](room) blinds please
+    - I'd like the [office](room) curtains closed
+    - Would you close the curtains all the way
+    - The sun is too bright, close the [living room](room) blinds
+    - Can you shut the [kitchen](room) curtains
+    - Draw the [bedroom](room) curtains completely
+    - Pull down the [bathroom](room) blinds
+    - I don't want anyone to see in, close the [dining room](room) curtains
+    - Could you shut the [office](room) drapes
+    - It's getting dark, let's close the curtains
+    - The sun is blinding me, close the [living room](room) blinds
+    - I need to block the light, close the [kitchen](room) curtains
+    - Close the [bedroom](room) curtains all the way
+    - Shut the [bathroom](room) blinds please
+    - Can you close the [dining room](room) curtains completely
+    - Make sure the [office](room) blinds are closed
+    - Close all the curtains in the house
+    - Pull the curtains shut in the [living room](room)
+
+
+
+# 灯光调整
+- intent: increase_light
+  examples: |
+    - Brighten the [lights](device)
+    - Brighter please
+    - Increase [bedroom](room) [lights](device)
+    - [Living room](room) [lights](device) brighter
+    - Make it brighter
+    - Brighten the [lamp](device)
+    - Turn up the brightness
+    - [Desk lamp](device) brighter
+    - [Bathroom](room) [lights](device) brighten
+    - [Table lamp](device) higher
+    - [Hallway](room) brighter
+    - More bright [kitchen](room) [lights](device)
+    - Brighten [dining room](room)
+    - [Reading lamp](device) brighter
+    - Increase [office](room) [lights](device)
+    - Make [lights](device) stronger
+    - [Study](room) [lamp](device) higher
+    - [Nightlight](device) brighter
+    - Increase brightness
+    - Brighten now
+    - Turn up [lights](device)
+    - Give me more light
+    - Raise the light level
+    - Make the room brighter
+    - Light up the [living room](room) more
+    - Make the [kitchen](room) [lights](device) brighter
+    - Turn the [office](room) [desk lamp](device) brighter
+    - Raise [dining room](room) [chandelier](device) brightness
+    - Make [bathroom](room) [vanity](device) brighter
+    - Brighten the [living room](room) [recessed lights](device) please
+    - Set [study](room) [lamp](device) to brighter
+    - Raise the [bedroom](room) [reading light](device) intensity
+    - Make [entryway](room) [chandelier](device) brighter
+    - [Dining room](room) [lights](device) brighter please
+    - [Bedroom](room) [lamps](device) more bright
+    - Enhance [bathroom](room) [lighting](device) brightness
+    - [Study](room) [desk lamp](device) higher
+    - [Living room](room) [accent lighting](device) brighter
+    - Brighten up the [den](room) [floor lamp](device)
+    - Turn up the [hallway](room) light level
+    - I'd like my [nursery](room) [lights](device) brighter
+    - Can you increase the [kitchen](room) [island lights](device) intensity
+    - The [bedroom](room) is too dark, make the [lights](device) brighter
+    - I need more light in the [living room](room)
+    - Give me more brightness in the [office](room)
+    - Set the [kitchen](room) [pendant lights](device) brighter
+    - I'd like the [hallway](room) [wall sconces](device) to be brighter
+    - Please make the [living room](room) [floor lamp](device) brighter
+    - Adjust the [dining area](room) [pendant](device) to be brighter
+    - Make the [bathroom](room) [mirror lights](device) brighter
+    - Raise the [master bedroom](room) [bedside lamps](device) to be brighter
+    - Make the [entertainment room](room) [ambient lighting](device) brighter
+    - Could you please increase the brightness of the [living room](room) [track lighting](device)
+    - I would appreciate if you could make the [kitchen](room) [under-cabinet](device) lighting brighter
+    - The [office](room) is too dim, please increase the [overhead light](device) brightness
+    - When I'm reading, I need the [study](room) [desk lamp](device) to be brighter
+    - For the dinner party, please enhance the [dining room](room) [chandelier](device) brightness
+    - It's getting dark outside, brighten up the [sunroom](room) [lamps](device)
+    - Would it be possible to increase the [foyer](room) [light fixture](device) brightness?
+    - My eyes are strained, could you make the [reading lamp](device) brighter?
+
+- intent: dim_lights
+  examples: |
+    - Dim the [lights](device)
+    - Dimmer please
+    - Dim [bedroom](room) [lights](device)
+    - [Living room](room) [lights](device) dimmer
+    - Make it dimmer
+    - Dim the [lamp](device)
+    - Turn down the brightness
+    - [Desk lamp](device) dimmer
+    - [Bathroom](room) [lights](device) dim
+    - [Table lamp](device) lower
+    - [Hallway](room) dimmer
+    - Less bright [kitchen](room) [lights](device)
+    - Dim [dining room](room)
+    - [Reading lamp](device) dimmer
+    - Dim [office](room) [light](device)
+    - Make [lights](device) softer
+    - [Study](room) [lamp](device) lower
+    - [Nightlight](device) dimmer
+    - Reduce brightness
+    - Reduce the [lights](device)
+    - Darker [bedroom](room)
+    - Turn down [lights](device)
+    - Lower the [lights](device)
+    - Soften the lighting
+    - Not so bright please
+    - Tone down the [lights](device)
+    - Make the [kitchen](room) [lights](device) dimmer
+    - Turn the [office](room) [desk lamp](device) dimmer
+    - Lower [dining room](room) [chandelier](device) brightness
+    - Make [bathroom](room) [vanity](device) dimmer
+    - Dim the [living room](room) [recessed lights](device) please
+    - Set [study](room) [lamp](device) to dimmer
+    - Lower the [bedroom](room) [reading light](device) intensity
+    - Make [entryway](room) [chandelier](device) dimmer
+    - [Dining room](room) [lights](device) dimmer please
+    - [Bedroom](room) [lamps](device) more dim
+    - Reduce [bathroom](room) [lighting](device) brightness
+    - [Study](room) [desk lamp](device) lower
+    - [Living room](room) [accent lighting](device) dimmer
+    - Tone down the [den](room) [floor lamp](device)
+    - Reduce the intensity of the [nursery](room) night light
+    - Can you make the [foyer](room) [chandelier](device) less bright?
+    - The [kitchen](room) [island lights](device) are too bright
+    - I need the [living room](room) to be less bright
+    - Turn down the [office](room) lighting please
+    - Decrease the [bathroom](room) light intensity
+    - Could you please lower the brightness of the [living room](room) [track lighting](device)
+    - I'd prefer if the [kitchen](room) [under-cabinet](device) lighting was less intense
+    - The [office](room) [lights](device) are hurting my eyes, please dim them
+    - When I'm relaxing, I need the [study](room) [desk lamp](device) to be dimmer
+    - For movie night, please reduce the [living room](room) [recessed lighting](device) brightness
+    - It's too bright in here, tone down the [bedroom](room) [lamps](device)
+    - Would it be possible to decrease the [foyer](room) [light fixture](device) brightness?
+    - My headache is getting worse, could you dim the [reading lamp](device)?
+    - Please make the [bathroom](room) [mirror lights](device) less bright for nighttime
+    - Soften the lighting in the [dining room](room) for a more intimate dinner atmosphere
+    - Dim the [kitchen](room) [pendant lights](device) to create a calmer environment
+    - The [hallway](room) [wall sconces](device) should be dimmer during evening hours
+    - Make the [master bedroom](room) [bedside lamps](device) less intense for bedtime
+    - Lower the [living room](room) [floor lamp](device) to create a more relaxed setting
+    - Dim all the [entertainment room](room) [ambient lighting](device) for movie watching
+
+- intent: set_light_to_value
+  examples: |
+    - [Full](brightness) brightness
+    - Brighten the [bedroom](room) [lights](device) to [full](brightness)
+    - Turn up [kitchen](room) [pendant](device) to [full](brightness)
+    - Brighten [office](room) [overhead light](device) to [full](brightness)
+    - Raise the [dining room](room) [chandelier](device) to [full](brightness) brightness
+    - Set the [living room](room) [recessed lighting](device) to [full](brightness) brightness
+    - Set the [bathroom](room) [shower light](device) to [full](brightness) brightness
+    - [Half](brightness) brightness
+    - Dim the [bedroom](room) [lights](device) to [half](brightness)
+    - Turn down [kitchen](room) [pendant](device) to [half](brightness)
+    - Dim [office](room) [overhead light](device) to [half](brightness)
+    - Set [living room](room) [lights](device) to [quarter](brightness) brightness
+    - Adjust [bathroom](room) [vanity](device) to [three quarters](brightness) brightness
+    - Make [kitchen](room) [island lights](device) [minimum](brightness) brightness
+    - [Dining room](room) [chandelier](device) to [maximum](brightness) please
+    - [Kitchen](room) [lights](device) [75](brightness) percent
+    - Increase to [50](brightness) percent
+    - [75](brightness) percent brightness
+    - Set [living room](room) [lamp](device) to [75](brightness) percent
+    - [Hallway](room) [sconces](device) to [50](brightness) percent please
+    - Increase [bedroom](room) [ceiling light](device) to [75](brightness) percent
+    - [Bathroom](room) [lights](device) [50](brightness) percent
+    - [Kitchen](room) [lights](device) [25](brightness) percent
+    - Increase the [bedroom](room) [lights](device) to [seventy five](brightness) percent
+    - Set the [living room](room) [lamp](device) to [fifty](brightness) percent
+    - Make the [kitchen](room) [lights](device) [seventy five](brightness) percent brightness
+    - Raise the [office](room) [desk lamp](device) to [fifty](brightness) percent
+    - [Bathroom](room) [lights](device) to [twenty five](brightness) percent please
+    - Set [hallway](room) [sconces](device) to [twenty five](brightness) percent
+    - Make [nursery](room) [night light](device) [fifty](brightness) percent
+
+# 温度调整
+- intent: set_ac_temperature
+  examples: |
+    - Set to [20](temperature_value) degrees
+    - Change to [twenty-five](temperature_value) degrees
+    - Make it [18](temperature_value) degrees
+    - Set temperature to [twenty-two](temperature_value) degrees
+    - Set the thermostat to [19](temperature_value) degrees
+    - Turn the air conditioner to [twenty four](temperature_value) degrees
+    - Set the [living room](room) to [21](temperature_value) degrees
+    - Adjust the [bedroom](room) to [twenty three](temperature_value) degrees
+    - Make the [kitchen](room) [17](temperature_value) degrees
+    - Set [16](temperature_value) degrees please
+    - Set the [living room](room) to [22](temperature_value) degrees
+    - Change the [bedroom](room) temperature to [twenty four](temperature_value) degrees
+    - Set the thermostat to [19](temperature_value) degrees
+    - Adjust the air conditioner to [twenty-three](temperature_value) degrees
+    - Make the [kitchen](room) [18](temperature_value) degrees
+    - Turn the [bathroom](room) heater to [twenty one](temperature_value) degrees
+    - Set the AC in the [dining room](room) to [25](temperature_value) degrees
+    - Change the [bedroom](room) AC to [twenty](temperature_value) degrees
+    - Heat the [office](room) to [23](temperature_value) degrees
+    - Cool the [living room](room) to [twenty-one](temperature_value) degrees
+    - Adjust the [guest room](room) to [17](temperature_value) degrees
+    - Set the [study](room) thermostat to [twenty-six](temperature_value) degrees
+    - Set the temperature in the [dining room](room) to [twenty two](temperature_value) degrees please
+    - I need the [bathroom](room) warmer, set it to [24](temperature_value) degrees
+    - Can you adjust the temperature of the [guest room](room) climate control to [19](temperature_value) degrees?
+    - Set the [living room](room) thermostat to [22](temperature_value) degrees
+    - Change the [bedroom](room) air conditioner to [twenty](temperature_value) degrees
+    - Make the [kitchen](room) heater [18](temperature_value) degrees
+    - Adjust the [bathroom](room) AC to [twenty four](temperature_value) degrees
+    - Turn the [office](room) AC to [21](temperature_value) degrees
+    - Set the temperature of the [dining room](room) climate control to [twenty-three](temperature_value) degrees
+    - Change the [basement](room) heating system to [19](temperature_value) degrees
+    - Adjust the [attic](room) cooling unit to [twenty seven](temperature_value) degrees
+    - Set the [children's room](room) radiator to [20](temperature_value) degrees
+    - Make the [garage](room) heat pump [twenty-two](temperature_value) degrees
+    - Can you please set the [living room](room) temperature to [23](temperature_value) degrees?
+    - I would like the [bedroom](room) air conditioner set to [twenty-one](temperature_value) degrees
+    - Please change my [kitchen](room) thermostat to [24](temperature_value) degrees
+    - Could you adjust the [office](room) to [twenty](temperature_value) degrees for me?
+    - I'm feeling cold, please set the heating to [26](temperature_value) degrees
+    - It's too hot in here, change the AC to [eighteen](temperature_value) degrees
+    - The [bedroom](room) is too cold, increase the thermostat to [twenty-three](temperature_value) degrees
+    - Make my [living room](room) cooler by setting the air conditioner to [20](temperature_value) degrees
+    - I want the [kitchen](room) heater to be exactly [twenty five](temperature_value) degrees
+    - Set the AC in my [study](room) to [twenty-two](temperature_value) degrees while I work
+    - Make sure the [nursery](room) stays at [24](temperature_value) degrees all night
+    - I'm going to bed, set the [bedroom](room) thermostat to [21](temperature_value) degrees
+    - When I come home, I want the [living room](room) to be [twenty-four](temperature_value) degrees
+    - Let's have the [dining area](room) heater set to [22](temperature_value) degrees for dinner
+    - Set the [living room](room) to exactly [22.5](temperature_value) degrees
+
+- intent: increase_ac_temperature_vague
+  examples: |
+    - make it warmer
+    - increase the temperature
+    - turn up the heat
+    - I need it warmer
+    - it's too cold in here
+    - warm up the room
+    - raise the temperature
+    - make it hotter
+    - turn the heat up
+    - boost the temperature
+    - I'm freezing, please warm up the place
+    - Can you raise the heat a bit?
+    - It feels chilly in here
+    - The temperature needs to go up
+    - I need some more warmth in here
+    - make the [living room](room) warmer
+    - increase the temperature in the [bedroom](room)
+    - turn up the heat in the [kitchen](room)
+    - it's too cold in the [bathroom](room)
+    - warm up the [office](room)
+    - raise the temperature in the [dining room](room)
+    - the [basement](room) is too cold
+    - make the [master bedroom](room) hotter
+    - turn the heat up in the [guest room](room)
+    - the [study](room) needs to be warmer
+    - Could you please increase the heat in my [nursery](room)?
+    - The [attic](room) is freezing, please warm it up
+    - My [home office](room) is getting too cold
+    - I'm working in the [study](room) and it's chilly
+    - Make the [entertainment room](room) more comfortable by warming it up
+    - turn up the thermostat
+    - make the heater hotter
+    - increase the AC
+    - raise the heat pump temperature
+    - the air conditioner needs to be warmer
+    - turn up the central heating
+    - turn up the [living room](room) thermostat
+    - increase the [bedroom](room) heater
+    - make the [kitchen](room) AC warmer
+    - raise the [bathroom](room) heat pump temperature
+    - the [office](room) air conditioner is too cold
+    - warm up the [dining room](room) central heating
+    - make the [basement](room) thermostat hotter
+    - turn up the [master bedroom](room) heater
+    - Could you increase the radiator temperature?
+    - I need the climate control set warmer
+    - The heat pump in the [garage](room) needs to be higher
+    - Please make the [kitchen](room) thermostat warmer
+    - The [living room](room) is too cold, turn up the central heating
+    - Can you adjust the [bedroom](room) heating system to be warmer?
+
+- intent: increase_ac_temperature_specific
+  examples: |
+    - increase the temperature by [1](temperature_change_value) degree
+    - turn up the heat by [2](temperature_change_value) degrees
+    - make it [3](temperature_change_value) degrees warmer
+    - raise the temperature by [4](temperature_change_value) degrees
+    - increase by [5](temperature_change_value) degrees
+    - turn up by [2](temperature_change_value) degrees
+    - could you raise the temperature by [3](temperature_change_value) degrees please?
+    - I need it [4](temperature_change_value) degrees warmer
+    - bump up the heat by [1](temperature_change_value) degree
+    - make the room [5](temperature_change_value) degrees hotter
+    - increase the [living room](room) temperature by [2](temperature_change_value) degrees
+    - turn up the heat in the [bedroom](room) by [3](temperature_change_value) degrees
+    - make the [kitchen](room) [1](temperature_change_value) degree warmer
+    - raise the [bathroom](room) temperature by [4](temperature_change_value) degrees
+    - increase the [office](room) by [2](temperature_change_value) degrees
+    - make the [dining room](room) [3](temperature_change_value) degrees hotter
+    - warm up the [basement](room) by [5](temperature_change_value) degrees
+    - raise the [study](room) temperature by [2](temperature_change_value) degrees
+    - increase the [master bedroom](room) by [3](temperature_change_value) degrees
+    - please make the [nursery](room) [2](temperature_change_value) degrees warmer
+    - I'd like the [guest room](room) [3](temperature_change_value) degrees higher
+    - The [attic](room) needs to be [4](temperature_change_value) degrees warmer
+    - Raise the [entertainment room](room) temperature by [2](temperature_change_value) degrees
+    - Could you increase my [home office](room) temperature by [3](temperature_change_value) degrees?
+    - Make the [garage](room) [5](temperature_change_value) degrees higher
+    - increase the thermostat by [2](temperature_change_value) degrees
+    - turn up the heater by [3](temperature_change_value) degrees
+    - make the AC [4](temperature_change_value) degrees warmer
+    - raise the heat pump by [1](temperature_change_value) degree
+    - increase the air conditioner temperature by [3](temperature_change_value) degrees
+    - turn up the central heating by [2](temperature_change_value) degrees
+    - increase the [living room](room) thermostat by [2](temperature_change_value) degrees
+    - turn up the [bedroom](room) heater by [3](temperature_change_value) degrees
+    - make the [kitchen](room) AC [1](temperature_change_value) degree warmer
+    - raise the [bathroom](room) heat pump by [4](temperature_change_value) degrees
+    - turn up the [office](room) air conditioner by [2](temperature_change_value) degrees
+    - increase the [dining room](room) central heating by [3](temperature_change_value) degrees
+    - raise the [basement](room) thermostat temperature by [5](temperature_change_value) degrees
+    - increase the temperature by [15](temperature_change_value) degrees
+    - turn up the [living room](room) thermostat by [12](temperature_change_value) degrees
+    - make the heat pump in the [master bedroom](room) [3](temperature_change_value) degrees warmer
+    - raise the climate control by [2](temperature_change_value) degrees in the [nursery](room)
+    - increase the [guest room](room) radiator by [4](temperature_change_value) degrees
+    - please adjust the [kitchen](room) thermostat up by [3](temperature_change_value) degrees
+    - I need the [study](room) heating system [2](temperature_change_value) degrees higher
+    - can you make the cooling unit [5](temperature_change_value) degrees warmer?
+    - Please increase the [bathroom](room) heater by [3](temperature_change_value) degrees
+    - Set the [living room](room) central heating up by [4](temperature_change_value) degrees
+    - Raise the [home office](room) temperature via the thermostat by [2](temperature_change_value) degrees
+    - Make the [nursery](room) [3](temperature_change_value) degrees warmer using the heat pump
+
+- intent: decrease_ac_temperature_vague
+  examples: |
+    - make it cooler
+    - decrease the temperature
+    - turn down the heat
+    - I need it cooler
+    - it's too hot in here
+    - cool down the room
+    - lower the temperature
+    - make it colder
+    - reduce the heat
+    - drop the temperature
+    - I'm burning up, please cool this place down
+    - Can you lower the heat a bit?
+    - It feels stuffy in here
+    - The temperature needs to go down
+    - I need it to be less warm in here
+    - make the [living room](room) cooler
+    - decrease the temperature in the [bedroom](room)
+    - turn down the heat in the [kitchen](room)
+    - it's too hot in the [bathroom](room)
+    - cool down the [office](room)
+    - lower the temperature in the [dining room](room)
+    - the [basement](room) is too hot
+    - make the [master bedroom](room) colder
+    - turn the heat down in the [guest room](room)
+    - the [study](room) needs to be cooler
+    - Could you please decrease the heat in my [nursery](room)?
+    - The [attic](room) is boiling, please cool it down
+    - My [home office](room) is getting too warm
+    - I'm working in the [study](room) and it's stuffy
+    - Make the [entertainment room](room) more comfortable by cooling it down
+    - turn down the thermostat
+    - make the heater cooler
+    - decrease the AC
+    - lower the heat pump temperature
+    - the air conditioner needs to be colder
+    - turn down the central heating
+    - turn down the [living room](room) thermostat
+    - decrease the [bedroom](room) heater
+    - make the [kitchen](room) AC cooler
+    - lower the [bathroom](room) heat pump temperature
+    - the [office](room) air conditioner is too hot
+    - cool down the [dining room](room) central heating
+    - make the [basement](room) thermostat colder
+    - turn down the [master bedroom](room) heater
+    - Could you decrease the radiator temperature?
+    - I need the climate control set cooler
+    - The heat pump in the [garage](room) needs to be lower
+    - Please make the [kitchen](room) thermostat cooler
+    - The [living room](room) is too hot, turn down the central heating
+    - Can you adjust the [bedroom](room) heating system to be cooler?
+
+- intent: decrease_ac_temperature_specific
+  examples: |
+    # Simple expressions (temperature change value only) (10 examples)
+    - decrease the temperature by [1](temperature_change_value) degree
+    - turn down the heat by [2](temperature_change_value) degrees
+    - make it [3](temperature_change_value) degrees cooler
+    - lower the temperature by [4](temperature_change_value) degrees
+    - decrease by [5](temperature_change_value) degrees
+    - turn down by [2](temperature_change_value) degrees
+    - could you lower the temperature by [3](temperature_change_value) degrees please?
+    - I need it [4](temperature_change_value) degrees cooler
+    - drop the heat by [1](temperature_change_value) degree
+    - make the room [5](temperature_change_value) degrees colder
+    - decrease the [living room](room) temperature by [2](temperature_change_value) degrees
+    - turn down the heat in the [bedroom](room) by [3](temperature_change_value) degrees
+    - make the [kitchen](room) [1](temperature_change_value) degree cooler
+    - lower the [bathroom](room) temperature by [4](temperature_change_value) degrees
+    - decrease the [office](room) by [2](temperature_change_value) degrees
+    - make the [dining room](room) [3](temperature_change_value) degrees colder
+    - cool down the [basement](room) by [5](temperature_change_value) degrees
+    - lower the [study](room) temperature by [2](temperature_change_value) degrees
+    - decrease the [master bedroom](room) by [3](temperature_change_value) degrees
+    - please make the [nursery](room) [2](temperature_change_value) degrees cooler
+    - I'd like the [guest room](room) [3](temperature_change_value) degrees lower
+    - The [attic](room) needs to be [4](temperature_change_value) degrees cooler
+    - Lower the [entertainment room](room) temperature by [2](temperature_change_value) degrees
+    - Could you decrease my [home office](room) temperature by [3](temperature_change_value) degrees?
+    - Make the [garage](room) [5](temperature_change_value) degrees lower
+    - decrease the thermostat by [2](temperature_change_value) degrees
+    - turn down the heater by [3](temperature_change_value) degrees
+    - make the AC [4](temperature_change_value) degrees cooler
+    - lower the heat pump by [1](temperature_change_value) degree
+    - decrease the air conditioner temperature by [3](temperature_change_value) degrees
+    - turn down the central heating by [2](temperature_change_value) degrees
+    - decrease the [living room](room) thermostat by [2](temperature_change_value) degrees
+    - turn down the [bedroom](room) heater by [3](temperature_change_value) degrees
+    - make the [kitchen](room) AC [1](temperature_change_value) degree cooler
+    - lower the [bathroom](room) heat pump by [4](temperature_change_value) degrees
+    - turn down the [office](room) air conditioner by [2](temperature_change_value) degrees
+    - decrease the [dining room](room) central heating by [3](temperature_change_value) degrees
+    - lower the [basement](room) thermostat temperature by [5](temperature_change_value) degrees
+    - make the [master bedroom](room) heater [2](temperature_change_value) degrees cooler
+    - decrease the temperature by [15](temperature_change_value) degrees
+    - make the [bedroom](room) [10](temperature_change_value) degrees cooler
+    - make the heat pump in the [master bedroom](room) [3](temperature_change_value) degrees cooler
+    - lower the climate control by [2](temperature_change_value) degrees in the [nursery](room)
+    - decrease the [guest room](room) radiator by [4](temperature_change_value) degrees
+    - please adjust the [kitchen](room) thermostat down by [3](temperature_change_value) degrees
+    - I need the [study](room) heating system [2](temperature_change_value) degrees lower
+    - can you make the cooling unit [5](temperature_change_value) degrees colder?
+    - Please decrease the [bathroom](room) heater by [3](temperature_change_value) degrees
+    - Set the [living room](room) central heating down by [4](temperature_change_value) degrees
+    - Lower the [home office](room) temperature via the thermostat by [2](temperature_change_value) degrees
+
+- intent: set_ac_fan_speed
+  examples: |
+    - Set fan speed to [low](fan_speed)
+    - Set the fan to [medium](fan_speed)
+    - Change fan speed to [high](fan_speed)
+    - Switch fan to [auto](fan_speed)
+    - Adjust fan speed to [low](fan_speed) speed
+    - Change the fan to [medium](fan_speed) speed
+    - Set the air conditioning to [high](fan_speed) fan
+    - Turn fan speed to [auto](fan_speed)
+    - Make the fan [low](fan_speed)
+    - Put the fan on [medium](fan_speed)
+    - Adjust the fan to [high](fan_speed) speed
+    - Configure fan to [auto](fan_speed)
+    - Set the [living room](room) fan speed to [low](fan_speed)
+    - Change the [bedroom](room) air conditioner fan to [medium](fan_speed)
+    - Switch the [kitchen](room) AC fan to [high](fan_speed)
+    - Turn the [bathroom](room) fan to [auto](fan_speed)
+    - Set the [office](room) air conditioner fan speed to [low](fan_speed)
+    - Change the [dining room](room) AC fan to [medium](fan_speed)
+    - Adjust the [master bedroom](room) fan to [high](fan_speed) speed
+    - Set the air conditioner fan speed to [low](fan_speed)
+    - Change the AC fan to [medium](fan_speed)
+    - Switch the climate control fan to [high](fan_speed)
+    - Set the [living room](room) air conditioner fan speed to [low](fan_speed) speed
+    - Change the [bedroom](room) AC fan to [medium](fan_speed)
+    - Can you please set the [living room](room) air conditioner fan to [low](fan_speed)?
+    - I would like the [bedroom](room) AC fan switched to [medium](fan_speed)
+    - It's too loud, change the fan speed to [low](fan_speed)
+    - It's bedtime, set the [master bedroom](room) AC fan to [low](fan_speed)
+    - For better sleep, change all bedroom fans to [low](fan_speed)
+    - When I'm reading, I want the fan in the [study](room) set to [medium](fan_speed)
+
+- intent: increase_ac_fan_speed
+  examples: |
+    - Increase the AC fan power
+    - I need more fan
+    - Increase the fan speed
+    - Turn up the fan
+    - Make the fan faster
+    - Speed up the fan
+    - Boost the air flow
+    - Raise the fan speed
+    - Turn the fan up
+    - Make the air conditioning blow harder
+    - Increase the air flow
+    - Boost the fan speed
+    - Raise the air circulation
+    - Set the fan higher
+    - Increase the [living room](room) fan speed
+    - Turn up the [bedroom](room) AC fan
+    - Speed up the fan in the [kitchen](room)
+    - Make the air conditioner blow harder
+    - Boost the [bathroom](room) fan speed
+    - Raise the [office](room) AC fan speed
+    - Increase the [living room](room) air flow
+    - Turn up the fan in the [dining room](room)
+    - Can you make the [living room](room) air conditioner fan blow stronger?
+    - I need more air in the [bedroom](room), increase the fan speed
+    - It's still hot, turn up the [kitchen](room) AC fan
+    - Could you please increase the fan speed in the [office](room)?
+    - I'm feeling warm, make the [living room](room) AC blow harder
+    - There's no air movement at all, increase ac power
+
+- intent: decrease_ac_fan_speed
+  examples: |
+    - The ac in the [living room](room) need to be slower
+    - Decrease the fan speed
+    - Turn down the fan
+    - Make the fan slower
+    - Slow down the fan
+    - Reduce the air flow
+    - Lower the fan speed
+    - Turn the fan down
+    - Make the air conditioning blow softer
+    - Decrease the air flow
+    - Lower the air circulation
+    - Set the fan lower
+    - Decrease the [living room](room) fan speed
+    - Turn down the [bedroom](room) AC fan
+    - Slow down the fan in the [kitchen](room)
+    - Make the air conditioner blow softer
+    - Reduce the [bathroom](room) fan speed
+    - Lower the [office](room) AC fan speed
+    - Decrease the [living room](room) air flow
+    - Turn down the fan in the [dining room](room)
+    - Can you make the [living room](room) air conditioner fan blow softer?
+    - It's too drafty in the [bedroom](room), decrease the fan speed
+    - It's too noisy, turn down the [kitchen](room) AC fan
+    - Could you please decrease the fan speed in the [office](room)?
+    - I'm feeling cold, make the [living room](room) AC blow softer
+
+- intent: set_ac_mode
+  examples: |
+    - Set to [dry](ac_mode) mode
+    - Change to [heat](ac_mode) mode
+    - Switch to [dry](ac_mode) mode
+    - Turn on [auto](ac_mode) mode
+    - Activate [cooling](ac_mode) mode
+    - Enable [heating](ac_mode) mode
+    - Start [dehumidify](ac_mode) mode
+    - Run [auto](ac_mode) mode
+    - I want [cold](ac_mode) mode
+    - I need [warm](ac_mode) mode
+    - Put in [drying](ac_mode) mode
+    - Use [auto](ac_mode) mode
+    - Set [cool air](ac_mode) mode right now
+    - Change to [heat air](ac_mode) mode immediately
+    - Switch to [dehumidification](ac_mode) mode please
+    - Set air conditioner to [cool](ac_mode) mode
+    - Change AC to [heat](ac_mode) mode
+    - Switch air conditioning to [dry](ac_mode) mode
+    - Turn on [auto](ac_mode) mode for the air con
+    - Activate [cooling](ac_mode) mode on A/C
+    - Enable [heating](ac_mode) mode for climate control
+    - Start [dehumidify](ac_mode) mode on thermostat
+    - Run [auto](ac_mode) mode for cooling system
+    - I want [cold](ac_mode) mode on the air conditioner
+    - I need [warm](ac_mode) mode for the AC
+    - Put [drying](ac_mode) mode on the air conditioning
+    - Use [auto](ac_mode) mode for the air con
+    - Set the [living room](room) to [cool](ac_mode) mode
+    - Turn on [auto](ac_mode) mode in [kitchen](room)
+    - I want [cold](ac_mode) mode in the [living room](room)
+    - I need [warm](ac_mode) mode for the [bedroom](room)
+    - Set [living room](room) air conditioner to [cool](ac_mode) mode
+    - Change [bedroom](room) AC to [heat](ac_mode) mode
+    - Switch [office](room) air conditioning to [dry](ac_mode) mode
+    - Turn on [auto](ac_mode) mode for [kitchen](room) air con
+    - Activate [cooling](ac_mode) mode on [bathroom](room) A/C
+    - I want [cold](ac_mode) mode on the [living room](room) air conditioner
+    - I need [warm](ac_mode) mode for the [bedroom](room) AC
+    - Put [drying](ac_mode) mode on the [bathroom](room) air conditioning
+    - Set to [cool](ac_mode) mode right now
+    - Change AC to [heat](ac_mode) mode immediately
+    - Switch [living room](room) to [dry](ac_mode) mode now
+    - Turn on [auto](ac_mode) mode for [bedroom](room) air con right away
+    - I need [cooling](ac_mode) mode immediately
+    - Put air conditioner in [warm](ac_mode) mode now
+    - If it's not too much trouble, could you please set the air conditioner to [cool](ac_mode) mode
+    - I was wondering if you would be able to switch the [bedroom](room) AC to [heat](ac_mode) mode
+    - Would it be possible for you to turn on [auto](ac_mode) mode for the [living room](room) air conditioning
+    - The room is too hot, can you make the air conditioner use [cool](ac_mode) mode
+    - I'm feeling cold, please put the [bedroom](room) AC into [heating](ac_mode) mode
+    - It's very humid in here, I think the air conditioning should be in [dry](ac_mode) mode
+    - I don't want to keep adjusting the temperature, just set it to [automatic](ac_mode) mode
+    - For better air quality, switch the main air con to [auto](ac_mode) mode
+
+# information 
+- intent: inform
+  examples: |
+    # 设备实体 - 基于DEVICE_MAPPINGS中的值
+    - [light](device)
+    - [ac](device)
+    - [air conditioner](device)
+    - [curtain](device)
+    - [lamp](device)
+    - the [light](device)
+    - the [ac](device)
+    - the [air conditioner](device)
+    - the [curtain](device)
+    - the [lamp](device)
+    - I want to control the [light](device)
+    - it's the [curtain](device)
+    - please control the [ac](device)
+    - [living room](room)
+    - [bedroom](room)
+    - [kitchen](room)
+    - [bathroom](room)
+    - [office](room)
+    - [dining room](room)
+    - [child room](room)
+    - in the [living room](room)
+    - in the [bedroom](room)
+    - in the [kitchen](room)
+    - in the [bathroom](room)
+    - in the [office](room)
+    - in the [dining room](room)
+    - in the [child room](room)
+    - it's in the [living room](room)
+    - the one in the [bedroom](room)
+    - I'm talking about the [kitchen](room)
+    - from the [bathroom](room)
+    - [0](percentage) percent
+    - [25](percentage) percent
+    - [50](percentage) percent
+    - [75](percentage) percent
+    - [100](percentage) percent
+    - [0](percentage)%
+    - [25](percentage)%
+    - [50](percentage)%
+    - [75](percentage)%
+    - [100](percentage)%
+    - [quarter](percentage)
+    - [half](percentage)
+    - [three-quarters](percentage)
+    - [16](temperature_value) degrees
+    - [18](temperature_value) degrees
+    - [20](temperature_value) degrees
+    - [22](temperature_value) degrees
+    - [24](temperature_value) degrees
+    - [26](temperature_value) degrees
+    - [28](temperature_value) degrees
+    - [30](temperature_value) degrees
+    - [16](temperature_value)
+    - [20](temperature_value)
+    - [24](temperature_value)
+    - [28](temperature_value)
+    - [1](temperature_change_value) degree
+    - [2](temperature_change_value) degrees
+    - [3](temperature_change_value) degrees
+    - [4](temperature_change_value) degrees
+    - [5](temperature_change_value) degrees
+    - [1](temperature_change_value)
+    - [2](temperature_change_value)
+    - [3](temperature_change_value)
+    - [4](temperature_change_value)
+    - [5](temperature_change_value)
+    - [low](fan_speed)
+    - [medium](fan_speed)
+    - [high](fan_speed)
+    - on [low](fan_speed)
+    - set to [medium](fan_speed)
+    - use [high](fan_speed)
+    - [cool](ac_mode)
+    - [heat](ac_mode)
+    - [dry](ac_mode)
+    - [auto](ac_mode)
+    - [light](device) in the [living room](room)
+    - the [curtain](device) in the [bedroom](room)
+    - [50](percentage) percent in the [kitchen](room)
+    - the [air conditioner](device) at [24](temperature_value) degrees
+    - [bedroom](room) [light](device)
+    - [kitchen](room) at [22](temperature_value) degrees
+    - [curtain](device) [75](percentage) percent
+    - [ac](device) on [medium](fan_speed)
+    - [living room](room) [ac](device) in [cool](ac_mode) mode
+    - [heat](ac_mode) in the [bedroom](room)
+
+# 设备同义词
+- synonym: "light"
+  examples: |
+    - lamp
+    - lights
+    - lighting
+    - chandelier
+    - sconces
+    - light fixture
+    - ceiling light
+    - desk lamp
+    - table lamp
+    - floor lamp
+    - wall light
+    - pendant
+    - track lighting
+    - recessed lights
+    - accent lighting
+    - ambient lighting
+    - night light
+    - reading lamp
+    - vanity
+
+- synonym: AC
+  examples: |
+    - air conditioner
+    - air conditioning
+    - air con
+    - A/C
+    - cooling
+    - cooling system
+
+- synonym: curtain
+  examples: |
+    - curtains
+    - blinds
+    - drapes
+    - shades
+    - blind
+    - drape
+    - shade
+
+# 亮度百分比同义词
+- synonym: "25"
+  examples: |
+    - one fourth
+    - one-quarter
+    - a quarter
+    - one quarter
+    - quarter
+    - twenty five
+    - twenty-five
+    - 25 percent
+
+- synonym: "50"
+  examples: |
+    - "50"
+    - half
+    - fifty
+    - fifty percent
+    - 50 percent
+    - one half
+    - one-half
+
+- synonym: "75"
+  examples: |
+    - three quarters
+    - seventy five
+    - seventy-five
+    - 75 percent
+    - three fourths
+
+- synonym: "100"
+  examples: |
+    - full
+    - maximum
+    - max
+    - hundred
+    - one hundred
+    - hundred percent
+
+- synonym: "0"
+  examples: |
+    - lowest
+    - minimum
+    - min
+    - zero
+    - none
+    - off
+    - zero percent
+
+- synonym: low
+  examples: |
+    - slow
+    - quiet
+    - gentle
+    - lowest
+    - mild
+    - soft
+
+- synonym: medium
+  examples: |
+    - mid
+    - normal
+    - regular
+    - standard
+    - moderate
+    - average
+
+- synonym: high
+  examples: |
+    - strong
+    - powerful
+    - fast
+    - highest
+    - maximum
+    - full
+    
+- synonym: cool
+  examples: |
+    - cooling
+    - cold
+    - cool air
+
+- synonym: heat
+  examples: |
+    - heating
+    - warm
+    - heat air
+
+- synonym: dry
+  examples: |
+    - drying
+    - dehumidify
+    - dehumidification
+
+- synonym: auto
+  examples: |
+    - automatic
+    
+- synonym: living room
+  examples: |
+    - livingroom
+    - lounge
+    - sitting room
+    - living area
+    - main room
+
+- synonym: bedroom
+  examples: |
+    - bed room
+    - master bedroom
+    - main bedroom
+
+- synonym: children's room
+  examples: |
+    - kid's room
+    - kids room
+    - child's room
+
+- synonym: dining room
+  examples: |
+    - dining area
+
+- synonym: kitchen
+  examples: |
+    - kitchen area
+    - cooking area
+
+- synonym: office
+  examples: |
+    - home office
+    - study
+    - work room
+
+- synonym: bathroom
+  examples: |
+    - bath
+    - bath room
+    - restroom
+    - washroom
+
+- lookup: device
+  examples: |
+    - light
+    - lamp
+    - air conditioner
+    - AC
+    - fan
+    - curtain
+    - heater
+    - thermostat
+    - smart speaker
+    - TV
+    - television
+    - coffee maker
+    - sound system
+    - microwave
+    - dishwasher
+    - security camera
+
+- lookup: room
+  examples: |
+    - living room
+    - bedroom
+    - kitchen
+    - bathroom
+    - office
+    - dining room
+    - basement
+    - attic
+    - study
+    - garage
+    - children's room
+    - nursery
+    - guest room
+    - home office
+    - dining area
+    - master bedroom
+    - hallway
+    - entryway
+    - foyer
+    - den
+
+- lookup: ac_mode
+  examples: |
+    - cool
+    - heat
+    - dry
+    - auto
+
+- lookup: fan_speed
+  examples: |
+      - low
+      - medium
+      - high
+      
+
+

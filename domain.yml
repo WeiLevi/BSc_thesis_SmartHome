@@ -1,0 +1,156 @@
+version: "3.1"
+
+intents:
+  # On and OFF
+  - turn_on
+  - turn_off
+
+  # light
+  - increase_light
+  - dim_lights
+  - set_light_to_value
+
+  # curtain
+  - adjust_curtains_vague_increase
+  - adjust_curtains_vague_decrease
+  - set_curtains_percentage_specific
+  - open_curtains_fully
+  - close_curtains_fully
+  
+  # AC
+  - set_ac_temperature
+  - increase_ac_temperature_vague
+  - increase_ac_temperature_specific
+  - decrease_ac_temperature_vague
+  - decrease_ac_temperature_specific
+  - set_ac_fan_speed
+  - increase_ac_fan_speed
+  - decrease_ac_fan_speed
+  - set_ac_mode
+
+  # information
+  - inform
+  
+entities:
+  - device
+  - room
+  - percentage
+  - temperature_value
+  - temperature_change_value
+  - fan_speed
+  - ac_mode
+
+  
+slots:
+  temperature_value:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: temperature_value
+  
+  temperature_change_value:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: temperature_change_value
+  
+  fan_speed:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: fan_speed
+  
+  ac_mode:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: ac_mode
+
+  percentage:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: percentage
+
+  awaiting_info:
+    type: bool
+    influence_conversation: false
+    mappings:
+    - type: custom
+
+  device:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: device
+
+  room:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: room
+  command_type:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: custom
+
+responses:
+  utter_ask_device:
+    - text: "Which device would you like to control?"
+  utter_ask_room:
+    - text: "In which room?"
+  utter_confirm_control:
+    - text: "I'll control the {device} in the {room} for you."
+  utter_device_not_supported:
+    - text: "Sorry, I don't support controlling {device}. I can control lights, AC, or curtains."
+  utter_room_not_supported:
+    - text: "Sorry, I don't recognize {room}. I know about living room, bedroom, kitchen, and child room."
+  utter_curtain_adjustment_success:
+    - text: "I've adjusted the curtains in the {room} to {percentage}%."
+  utter_curtain_open_success:
+    - text: "I've opened the curtains in the {room}."
+  utter_curtain_close_success:
+    - text: "I've closed the curtains in the {room}."
+  utter_curtain_increase_success:
+    - text: "I've opened the curtains in the {room} a bit more."
+  utter_curtain_decrease_success:
+    - text: "I've closed the curtains in the {room} a bit more."
+  utter_ask_percentage:
+    - text: "What percentage would you like to set (0%, 25%, 50%, 75%, 100%)"
+  utter_ask_temperature:
+    - text: "What temperature would you like to set?"
+  utter_ask_fan_speed:
+    - text: "What fan speed would you like to set (low, medium, high)?"
+  utter_ask_ac_mode:
+    - text: "What mode would you like to set (cool, heat, dry, auto)?"
+  utter_temperature_set_success:
+    - text: "I've set the temperature in the {room} to {temperature_value} degrees."
+  utter_temperature_increase_success:
+    - text: "I've increased the temperature in the {room}."
+  utter_temperature_decrease_success:
+    - text: "I've decreased the temperature in the {room}."
+  utter_fan_speed_set_success:
+    - text: "I've set the fan speed in the {room} to {fan_speed}."
+  utter_fan_speed_increase_success:
+    - text: "I've increased the fan speed in the {room}."
+  utter_fan_speed_decrease_success:
+    - text: "I've decreased the fan speed in the {room}."
+  utter_ac_mode_set_success:
+    - text: "I've set the air conditioner in the {room} to {ac_mode} mode."
+
+
+actions:
+  - action_control_device
+  - action_clear_slots
+  - action_ask_missing_info
+  - action_set_command_type
+  - action_check_missing_info
+  - action_control_ac
